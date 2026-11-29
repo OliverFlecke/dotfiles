@@ -4,7 +4,7 @@
 term=xterm-256color
 auto-update = download
 
-font-size = 14
+font-size = 13
 font-family = Hack Regular
 # font-family = Berkeley Mono
 # font-family = Fira Code Retina
