@@ -1,0 +1,24 @@
+{
+  "lastChangelogVersion": "1.9.0",
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-haiku-5-5",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 750000,
+    "keepRecentTokens": 20000,
+    "modelOverrides": {
+      "anthropic/claude-haiku-5-5": {
+        "reserveTokens": 750000
+      }
+    }
+  },
+  "packages": [
+    "git:github.com/DietrichGebert/ponytail",
+    "npm:pi-subagents",
+    "npm:pi-web-access"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
+  }
+}
