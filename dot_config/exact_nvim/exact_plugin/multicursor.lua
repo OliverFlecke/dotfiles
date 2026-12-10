@@ -1,31 +1,34 @@
-vim.pack.add({ "https://github.com/jake-stewart/multicursor.nvim" })
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+local keymap = vim.keymap.set
 
-local mc = require("multicursor-nvim")
-mc.setup()
+-- Sets forward search pattern for word under cursor and stays on current word
+local function init_word_search() vim.cmd("normal! *N1Q") end
 
-local set = vim.keymap.set
--- Add or skip adding a new cursor by matching word/selection
-set({ "n", "x" }, "<M-d>", function() mc.matchAddCursor(1) end, { desc = "Add cursor at next match" })
-set({ "n", "x" }, "<M-S-d>", function() mc.matchAddCursor(-1) end, { desc = "Add cursor at prev match" })
-set({ "n", "x" }, "<C-M-d>", function() mc.matchSkipCursor(1) end, { desc = "Skip cursor at next match" })
-set({ "n", "x" }, "<C-M-S-d>", function() mc.matchSkipCursor(-1) end, { desc = "Skip cursor at prev match" })
--- Add cursor above or below the main cursor
-set({ "n", "x" }, "<C-M-k>", function() mc.lineAddCursor(-1) end, { desc = "Add cursor above" })
-set({ "n", "x" }, "<C-M-j>", function() mc.lineAddCursor(1) end, { desc = "Add cursor below" })
-set({ "n", "x" }, "<D-M-S-k>", function() mc.lineSkipCursor(-1) end, { desc = "Add cursor above" })
-set({ "n", "x" }, "<D-M-S-j>", function() mc.lineSkipCursor(1) end, { desc = "Add cursor below" })
+-- Helper to check if any extra cursors are currently active in the buffer
+local function has_multicursors() return #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, {}) > 0 end
 
-set({ "n", "x" }, "<leader>D", function() mc.matchAllAddCursors() end, { desc = "Add cursor at all matches" })
+keymap("n", "<Esc>", function()
+	if has_multicursors() then
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+	else
+		vim.cmd("nohlsearch")
+	end
+end, { desc = "Clear multicursors or search highlight" })
 
--- Mappings defined in a keymap layer only apply when there are
--- multiple cursors. This lets you have overlapping mappings.
-mc.addKeymapLayer(function(layerSet)
-	-- Enable and clear cursors using escape.
-	layerSet("n", "<esc>", function()
-		if not mc.cursorsEnabled() then
-			mc.enableCursors()
-		else
-			mc.clearCursors()
-		end
-	end)
-end)
+keymap("n", "<M-d>", function()
+	if not has_multicursors() then
+		init_word_search()
+	else
+		vim.cmd("normal! n1Q1q=")
+	end
+end, { desc = "Add cursor at next match of word" })
+keymap("n", "<M-S-d>", function()
+	if not has_multicursors() then
+		init_word_search()
+	else
+		vim.cmd("normal! N1Q1q=")
+	end
+end, { desc = "Add cursor at previous match of word" })
+
+keymap({ "n", "x" }, "<C-M-k>", "2q=Qk1q=", { desc = "Add cursor above" })
+keymap({ "n", "x" }, "<C-M-j>", "2q=Qj1q=", { desc = "Add cursor below" })
