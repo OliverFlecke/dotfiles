@@ -35,7 +35,7 @@ vim.opt.isfname:append("@-@")
 
 vim.opt.updatetime = 50
 
-vim.opt.colorcolumn = { 80, 100 }
+vim.opt.colorcolumn = "80,100"
 
 vim.g.mapleader = " "
 vim.opt.listchars = {
@@ -68,6 +68,7 @@ vim.keymap.set("v", "<leader>y", '"+y')
 vim.keymap.set("n", "<leader>Y", '"+Y')
 
 vim.keymap.set("n", "<leader>|", "<cmd>vsplit<cr>")
+vim.keymap.set("n", "<leader>_", "<cmd>vsplit<cr>")
 vim.keymap.set("n", "<leader>-", "<cmd>split<cr>")
 
 vim.keymap.set("n", "<leader>w", ":bd<CR>")

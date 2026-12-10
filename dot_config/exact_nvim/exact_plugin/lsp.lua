@@ -136,7 +136,7 @@ local packages = {
 	"rust-analyzer",
 	"taplo",
 	"ty",
-	"typescript-language-server",
+	-- "typescript-language-server",
 	"tsc",
 	"yaml-language-server",
 
