@@ -25,6 +25,10 @@
       "rev": "91b7e58b6ffc6ddad5acb7a7c1df21257724449e",
       "src": "https://github.com/magicduck/grug-far.nvim"
     },
+    "kotlin.nvim": {
+      "rev": "b8c17730d3d50da82e0679d206e10e9cf2e54ae3",
+      "src": "https://github.com/AlexandrosAlexiou/kotlin.nvim"
+    },
     "lensline.nvim": {
       "rev": "93c14465c742511a645bb454db33ddd96f23bf76",
       "src": "https://github.com/oribarilan/lensline.nvim"
