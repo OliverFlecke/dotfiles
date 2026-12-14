@@ -52,7 +52,7 @@ automatically-unhide-macos-hidden-apps = true
 	preset = 'dvorak'
 
 [workspace-to-monitor-force-assignment]
-	1 = 'secondary'
+	0 = 'secondary'
 
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # Possible values:
@@ -195,23 +195,21 @@ automatically-unhide-macos-hidden-apps = true
 [[on-window-detected]]
 	if.app-id = 'com.spotify.client'
 	run = 'move-node-to-workspace M'
-
 [[on-window-detected]]
 	if.app-id = 'com.mitchellh.ghostty'
 	run = 'move-node-to-workspace T'
-
+[[on-window-detected]]
+	if.app-id = 'com.superlogical.rex'
+	run = 'move-node-to-workspace T'
 [[on-window-detected]]
 	if.app-id = 'com.microsoft.Outlook'
 	run = 'move-node-to-workspace P'
-
 [[on-window-detected]]
 	if.app-id = 'ch.protonmail.desktop'
 	run = 'move-node-to-workspace P'
-
 [[on-window-detected]]
 	if.app-id = 'com.tinyspeck.slackmacgap'
 	run = 'move-node-to-workspace W'
-
 [[on-window-detected]]
 	if.app-name-regex-substring = 'bitwarden'
 	run = 'layout floating'
