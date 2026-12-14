@@ -1,0 +1,2 @@
+# Worktrees live in .worktree/ inside each repo
+worktree-path = "{{ repo_path }}/.worktree/{{ branch | sanitize }}"
