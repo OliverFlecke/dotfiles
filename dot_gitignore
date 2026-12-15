@@ -1,0 +1,8 @@
+session.vim
+
+**/.claude/settings.local.json
+
+**/.claude/.cc-writes/
+
+# pi-subagents managed worktrees
+.worktree/
