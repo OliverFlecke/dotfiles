@@ -1,6 +1,5 @@
 [user]
 	name = Oliver Fleckenstein
-	email = oliver@flecke.xyz
 	useConfigOnly = true
 [core]
 	editor = nvim
@@ -15,8 +14,6 @@
 	# untrackedCache = true
 	# git config core.fsmonitor true
 	# git config core.untrackedCache true
-[include]
-	path = ~/.local.gitconfig
 [init]
 	defaultBranch = main
 [color]
@@ -137,6 +134,13 @@
 	fame = !python -m gitfame
 [advice]
 	addEmptyPathspec = false
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	tabs = 4
+[hook]
+	env = HK_CACHE=1
 [hook "hk-commit-msg"]
 	command = test \"${HK:-1}\" = \"0\" || hk run commit-msg --from-hook
 	event = commit-msg
@@ -149,10 +153,5 @@
 [hook "hk-prepare-commit-msg"]
 	command = test \"${HK:-1}\" = \"0\" || hk run prepare-commit-msg --from-hook
 	event = prepare-commit-msg
-[interactive]
-	diffFilter = delta --color-only
-[delta]
-	navigate = true
-	tabs = 4
-[hook]
-	env = HK_CACHE=1
+[include]
+	path = ~/.gitconfig.local
