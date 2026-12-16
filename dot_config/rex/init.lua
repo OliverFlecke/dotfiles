@@ -1,3 +1,5 @@
+rex.unbind("cmd+w")
+
 rex.bind("ctrl+b>/", "session.switch")
 rex.bind("ctrl+b>b", "client.sidebar.toggle")
 rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
