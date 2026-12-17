@@ -71,7 +71,8 @@ vim.keymap.set("n", "<leader>|", "<cmd>vsplit<cr>")
 vim.keymap.set("n", "<leader>_", "<cmd>vsplit<cr>")
 vim.keymap.set("n", "<leader>-", "<cmd>split<cr>")
 
-vim.keymap.set("n", "<leader>w", ":bd<CR>")
+vim.keymap.set("n", "<leader>w", "<cmd>bn | bd#<cr>", { desc = "Delete buffer, keep split" })
+-- vim.keymap.set("n", "<leader>w", ":bd<CR>")
 vim.keymap.set("n", "<leader>W", ":%bd|e#<CR>")
 vim.keymap.set("n", "<leader>C", ":%bd<CR>")
 
