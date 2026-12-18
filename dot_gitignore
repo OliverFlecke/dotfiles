@@ -4,5 +4,5 @@ session.vim
 
 **/.claude/.cc-writes/
 
-# pi-subagents managed worktrees
 .worktree/
+.task/
