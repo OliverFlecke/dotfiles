@@ -134,7 +134,7 @@ local packages = {
 	"pkl-lsp",
 	"ruff",
 	"rust-analyzer",
-	"taplo",
+	"tombi",
 	"ty",
 	-- "typescript-language-server",
 	"tsc",

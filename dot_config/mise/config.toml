@@ -25,10 +25,10 @@ yazi = "latest"
 yq = "latest"
 eza = "latest"
 python = "3.15"
-rtk = "latest"
-java = "24"
 devcontainer-cli = "latest"
 pi = "latest"
+zoxide = "latest"
+"github:rtk-ai/rtk" = "latest"
 
 [settings]
 not_found_auto_install = false

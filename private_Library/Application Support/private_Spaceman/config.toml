@@ -73,6 +73,10 @@ bundle_id = "com.apple.iCal"
 action = "route"
 workspace = "C"
 
+[[rules]]
+bundle_id = "com.apple.FaceTime"
+action = "float"
+
 [settings]
 menu_bar_icon = "compact"
 mouse_follows_focus = "window"
