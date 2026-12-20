@@ -1,0 +1,83 @@
+# Spaceman configuration.
+version = 1
+
+# Named workspaces with no app rule below; letters only get a shortcut once referenced.
+[[workspaces]]
+workspace = "B"
+monitor = "main"
+
+[[workspaces]]
+workspace = "C"
+monitor = "main"
+
+[[workspaces]]
+workspace = "E"
+monitor = "main"
+
+[[workspaces]]
+workspace = "G"
+monitor = "main"
+
+[[workspaces]]
+workspace = "N"
+monitor = "main"
+
+[[workspaces]]
+workspace = "R"
+monitor = "main"
+
+[[workspaces]]
+workspace = "S"
+monitor = "main"
+
+[[rules]]
+bundle_id = "com.apple.MobileSMS"
+action = "float"
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = "M"
+
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = "T"
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = "T"
+
+[[rules]]
+bundle_id = "ch.protonmail.desktop"
+action = "route"
+workspace = "P"
+
+[[rules]]
+bundle_id = "com.tinyspeck.slackmacgap"
+action = "route"
+workspace = "W"
+
+[[rules]]
+bundle_id = "com.bitwarden.desktop"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.reminders"
+action = "route"
+workspace = "R"
+
+[[rules]]
+bundle_id = "com.apple.iCal"
+action = "route"
+workspace = "C"
+
+[settings]
+menu_bar_icon = "compact"
+mouse_follows_focus = "window"
+
+[labs]
+dim_inactive_displays = true
+focus_follows_mouse = true
+activity = true
